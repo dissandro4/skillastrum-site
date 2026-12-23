@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillastrum · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222-235410">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261222-235410">
-<link rel="manifest" href="manifest.webmanifest?v=20261222-235410">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261223-003146">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261223-003146">
+<link rel="manifest" href="manifest.webmanifest?v=20261223-003146">
 <meta name="apple-mobile-web-app-title" content="Skillastrum">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -50,15 +50,17 @@ p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
-.mcp-oque{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr;counter-reset:mo}
-@media(min-width:760px){.mcp-oque{grid-template-columns:repeat(3,1fr)}}
-.mcp-oque li{counter-increment:mo;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:6px;font-size:15px;line-height:1.5;color:var(--muted)}
-.mcp-oque b{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.mcp-oque b::before{content:counter(mo) " · "}
+.cabo{display:none}
+.mcp-oque{list-style:none;margin:26px 0 0;padding:0 0 0 26px;display:grid;gap:26px;position:relative;border-left:2px solid var(--accent)}
+.mcp-oque li{position:relative;display:grid;gap:6px;align-content:start;font-size:15px;line-height:1.55;color:var(--muted)}
+.mcp-oque li::before{content:"";position:absolute;left:-33px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.mcp-oque b{font:400 26px/1.1 var(--display);color:var(--fg)}
+@media(min-width:760px){.cabo{display:block;width:100%;height:auto;margin-top:26px;overflow:visible;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.cabo .cheio{fill:var(--accent);stroke:none}
+.mcp-oque{grid-template-columns:repeat(3,1fr);gap:32px;border:0;padding:0;margin-top:4px}.mcp-oque li::before{content:none}}
 .mcp-veja{margin-top:16px;color:var(--fg,inherit);font-size:15px}
-.garantia{margin:12px auto 0;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;padding:10px 16px;border:1px solid var(--accent);border-radius:999px;max-width:max-content;font-size:15px;text-align:center}
-.garantia b{color:var(--accent);font-weight:600}
-.ritmo{margin:14px auto 0;max-width:60ch;text-align:center;font-size:14.5px;color:var(--muted)}
+.garantia{margin:0;font-size:16px;color:var(--muted)}
+.garantia b{display:block;font:400 28px/1.15 var(--display);color:var(--accent);margin-bottom:4px}
+.ritmo{margin:0;max-width:60ch;font-size:14.5px;color:var(--muted)}
 .lede{max-width:58ch;font-size:clamp(17px,1.6vw,19.5px);font-weight:300;color:var(--muted);text-wrap:pretty}
 .muted{color:var(--muted)}
 section{padding-block:clamp(80px,11vw,150px)}
@@ -281,11 +283,12 @@ section{padding-block:clamp(80px,11vw,150px)}
 .mcp-etapas span{padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:all .25s}
 .mcp-etapas span.on{color:var(--accent);border-color:var(--accent);background:var(--soft)}
 .mcp-etapas span.feito{color:var(--fg)}
-.mcp-cena{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.mcp-cena{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:26px}
 @media (max-width:900px){.mcp-cena{grid-template-columns:1fr}}
-.col{border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:14px;min-height:240px;display:grid;gap:10px;align-content:start;transition:border-color .3s,box-shadow .3s;min-width:0}
+.col{position:relative;border-top:1px solid var(--line);padding:18px 0 6px;min-height:240px;display:grid;gap:10px;align-content:start;transition:border-color .3s,box-shadow .3s;min-width:0}
 @media (max-width:900px){.col{min-height:0}}
-.col.ativa{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 0 26px -10px var(--accent)}
+.col::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 18px var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--sai),opacity .5s;opacity:0}
+.col.ativa::before{transform:none;opacity:1}
 .col>b{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .bolha{padding:10px 12px;border-radius:14px 14px 4px 14px;background:var(--soft);font-size:15px;line-height:1.45;overflow-wrap:anywhere;min-height:44px}
 .bolha.ia{border-radius:14px 14px 14px 4px;background:transparent;border:1px solid var(--line);font-size:14.5px;white-space:pre-line}
@@ -331,27 +334,28 @@ section{padding-block:clamp(80px,11vw,150px)}
 .cx-canal{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .cx-canal::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cx-cor);flex:none}
 .c-clique{--cx-cor:var(--accent)}.c-endereco{--cx-cor:var(--gem)}.c-pacote{--cx-cor:var(--muted)}
-.cx-legenda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
-.cx-legenda li{display:grid;gap:6px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);font-size:14px;color:var(--muted)}.cx-legenda .cx-canal{color:var(--fg)}
-.cx-abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;scroll-snap-type:x proximity}.cx-abas::-webkit-scrollbar{display:none}
-.cx-aba{flex:1 0 auto;min-width:118px;min-height:56px;scroll-snap-align:start;display:grid;gap:3px;justify-items:start;text-align:left;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
-.cx-aba b{font:400 22px/1 var(--display)}.cx-aba small{font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
-.cx-aba:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.cx-aba[aria-selected="true"]{border-color:var(--accent);background:var(--soft)}.cx-aba[aria-selected="true"] b{color:var(--accent)}
+.cx-legenda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 34px}
+.cx-legenda li{display:grid;gap:8px;align-content:start;font-size:14px;color:var(--muted)}.cx-legenda .cx-canal{color:var(--fg)}
+.cx-abas{display:flex;gap:clamp(18px,3vw,40px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;scroll-snap-type:x proximity}.cx-abas::-webkit-scrollbar{display:none}
+.cx-aba{flex:0 0 auto;min-height:62px;scroll-snap-align:start;display:grid;gap:5px;justify-items:start;align-content:center;text-align:left;padding:8px 2px 12px;border:0;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;color:var(--muted);cursor:pointer;font:inherit;transition:color .2s,background-size .35s var(--sai)}
+.cx-aba b{font:400 clamp(26px,2.6vw,34px)/1 var(--display)}.cx-aba small{font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.cx-aba:hover{color:var(--fg)}
+.cx-aba[aria-selected="true"]{color:var(--accent);background-size:100% 2px}
 .cx-aba:focus-visible,.cx-copiar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cx-paineis{display:grid;gap:22px}
-.cx-painel{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:26px;background:var(--panel);padding:clamp(16px,3vw,28px);display:grid;gap:16px;min-width:0}
+.cx-painel{display:grid;gap:4px;min-width:0;padding:0}
 .cx-js .cx-painel[hidden]{display:none}
 .cx-painel-cab{display:flex;align-items:center;gap:10px}
 .cx-marca{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;gap:8px}.cx-marca i{font-style:normal;opacity:.6}
-.cx-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));grid-auto-rows:1fr;gap:14px}
-.cx-card{border:1px solid var(--line);border-top:3px solid var(--cx-cor);border-radius:18px;background:var(--bg);padding:16px 18px 18px;display:grid;grid-template-rows:auto auto auto 1fr;gap:10px;min-width:0;min-height:250px}
-.cx-card.em-teste{border-style:dashed;border-top-style:solid}
-.cx-faixa{display:grid;justify-items:start;gap:9px}.cx-faixa .cx-canal{color:var(--cx-cor)}
-.cx-estado{flex:none;font:500 11px var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.cx-estado.ok{border-color:var(--ok);color:var(--ok)}
-.cx-nome{margin:0;font:600 17px/1.3 var(--body);color:var(--fg)}
-.cx-oque{margin:0;font:400 15px/1.5 var(--body);color:var(--muted)}
-.cx-passos{margin:0;padding:12px 0 0 1.3em;border-top:1px solid var(--line);display:grid;gap:5px;align-content:start;font:400 14.5px/1.45 var(--body);color:var(--fg)}
+.cx-lista{display:grid}
+.cx-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(170px,.7fr) minmax(0,1.3fr);grid-template-areas:"nome canal passos" "oque canal passos";grid-template-rows:auto 1fr;gap:6px clamp(18px,3vw,44px);padding:24px 0;border-bottom:1px solid var(--line);min-width:0}
+.cx-card:last-child{border-bottom:0}
+.cx-faixa{grid-area:canal;display:grid;justify-items:start;align-content:start;gap:9px;padding-top:7px}.cx-faixa .cx-canal{color:var(--fg);white-space:normal;line-height:1.4}
+@media (max-width:760px){.cx-card{grid-template-columns:1fr;grid-template-areas:"nome" "oque" "canal" "passos";grid-template-rows:none;gap:8px}}
+.cx-estado{font-size:14px;color:var(--muted)}.cx-estado.ok{color:var(--ok)}
+.cx-nome{grid-area:nome;margin:0;font:400 27px/1.15 var(--display);color:var(--fg);text-wrap:balance}
+.cx-oque{grid-area:oque;margin:0;font:400 15px/1.5 var(--body);color:var(--muted)}
+.cx-passos{grid-area:passos;margin:0;padding:6px 0 0 1.3em;display:grid;gap:5px;align-content:start;font:400 14.5px/1.45 var(--body);color:var(--fg)}
 .cx-rodape{display:grid;gap:10px}
 .cx-endereco{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cx-rot{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);flex-basis:100%}
 .cx-endereco code{font:13.5px var(--mono);overflow-wrap:anywhere;padding:11px 13px;border-radius:12px;border:1px solid var(--line);flex:1 1 240px}
@@ -392,32 +396,48 @@ section{padding-block:clamp(80px,11vw,150px)}
 .quasar{margin-top:clamp(70px,9vw,120px);border-radius:32px;background:radial-gradient(ellipse at 50% 0%,#1a2140 0%,#070912 70%);color:#eeeae0;padding:clamp(20px,4vw,48px);display:grid;gap:22px;border:1px solid #232a43;--fg:#eeeae0;--muted:#a3a9bf;--line:#2a3150;--bg:#0f1426;--accent:#e3bf74;--ok:#86d1a5;--claude:#ec9a74;--gpt:#74d1b9;--gem:#93abf2;--off:#4a5170;--soft:rgba(227,191,116,.14)}
 .quasar .eyebrow{color:#e3bf74}
 .quasar .lede{color:#c3c7d6}
-.q-pedido{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border:1px solid #2a3150;border-radius:18px;padding:14px 16px;background:#0f1426}
-.q-pedido canvas{width:74px;height:74px}
-.q-pedido b{font:400 22px/1.2 var(--display)}
-.q-pedido p{font-size:14px;color:#a3a9bf}
-.q-ias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:860px){.q-ias{grid-template-columns:1fr}}
-.q-ia{border:1px solid #2a3150;border-radius:20px;padding:16px;background:#0c1122;display:grid;gap:10px;align-content:start;min-height:280px;position:relative;border-top:3px solid var(--c)}
-@media (max-width:860px){.q-ia{min-height:0}}
-.q-ia .cab{display:flex;justify-content:space-between;align-items:center}
-.q-ia .cab b{font:500 16px var(--body)}
-.lampada{width:22px;height:22px;border-radius:50%;border:1.5px solid #4a5170;transition:background-color .5s,box-shadow .5s,border-color .5s}
-.q-ia.acesa .lampada{background:var(--c);border-color:var(--c);box-shadow:0 0 18px var(--c),0 0 40px color-mix(in srgb,var(--c) 50%,transparent)}
-.q-ia .resp{font-size:14px;line-height:1.55;color:#d5d8e3;min-height:110px;white-space:pre-line}
-.q-ia .resp strong{color:#fff4dc;font-weight:600}
-.q-ia .crit li{color:#a3a9bf;font-size:13px}
-.q-ia .crit li.ok{color:#eeeae0}
-.q-ia .data{font:12px var(--mono);color:#a3a9bf}
-.q-ia .fila{display:grid;place-items:center;text-align:center;gap:8px;color:#a3a9bf;font-size:14px;min-height:160px}
-.q-ia .fila svg{width:40px;height:40px;stroke:#4a5170;fill:none;stroke-width:1.5}
+/* 23/dez/2026 (dono: "essa cara genérica me incomoda, vejo em muitos SaaS"): saem os três cartões iguais. Um pedido entra, a luz se divide em três
+   raios (um por IA), cada raio atravessa os 3 critérios e termina no resultado. No celular os raios descem. */
+.esp{position:relative;display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr) minmax(230px,1fr);grid-template-rows:auto 1fr;gap:0 clamp(18px,3vw,40px);padding:18px 0 6px}
+.esp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.q-pedido{grid-row:1/3;display:grid;grid-template-rows:auto 1fr;position:relative}
+.q-pedido>div{max-width:calc(100% - 24px)}
+.q-pedido canvas{order:2;width:168px;height:96px;justify-self:end;align-self:center;margin-right:-46px}
+.q-pedido b{display:block;font:400 clamp(26px,2.4vw,32px)/1.08 var(--display);text-wrap:balance}
+.q-pedido p{font-size:14px;line-height:1.5;color:#a3a9bf;margin-top:8px}
+.esp-crit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;align-items:end;min-height:92px}
+.esp-crit li{font-size:14px;line-height:1.4;color:#7d849c;transition:color .5s;padding-bottom:12px;text-wrap:balance}
+.esp-crit li.ok{color:#eeeae0}
+.esp-res{grid-column:3;grid-row:1/3;display:grid;gap:22px;position:relative;padding:78px 0 0}
+.esp-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:end;opacity:.28;transition:opacity .7s}
+.esp-r.on{opacity:1}
+.esp-r b{grid-column:1/3;font:500 15px/1.3 var(--body);color:var(--c)}
+.esp-r .num{font:400 clamp(64px,6.6vw,88px)/.84 var(--display);color:#fff4dc;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.esp-r .un{font-size:14px;line-height:1.3;color:#d5d8e3;padding-bottom:4px}
+.esp-r small{grid-column:1/3;font-size:13px;line-height:1.45;color:#a3a9bf;margin-top:8px}
+.esp-r small.dt{margin-top:0}
+.esp .raio{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.45,.05,.35,1)}
+.esp .halo{stroke-width:15;opacity:.17;filter:blur(5px)}
+.esp .on .raio{stroke-dashoffset:0}
+.esp .filtro{stroke:#39415f;stroke-width:1}
+.esp .marca{stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .35s}
+.esp .marca.on{opacity:1}
+@media (max-width:980px){
+.esp{grid-template-columns:1fr;grid-template-rows:none;gap:0;padding-top:0}
+.q-pedido{grid-row:auto;gap:4px}.q-pedido>div{max-width:none}.q-pedido canvas{justify-self:center;margin:14px 0 0;width:200px;height:100px}
+.esp-crit{grid-template-columns:1fr;gap:64px;margin-top:96px}.esp-crit li{justify-self:center;text-align:center;padding:9px 4px;width:100%;max-width:34ch;background:#0a0d1a}
+.esp-res{grid-column:auto;grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:74px 0 0}
+.esp-r{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start}.esp-r b,.esp-r small{grid-column:auto}
+.esp-r .num{font-size:clamp(50px,16vw,68px);margin:6px 0 4px}
+}
+@media (prefers-reduced-motion:reduce){.esp .raio,.esp-r,.esp .marca,.esp-crit li{transition:none}}
 .q-conclusao{font:400 clamp(22px,2.6vw,30px)/1.25 var(--display);max-width:40ch;min-height:1.3em}
 .q-baixo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media (max-width:860px){.q-baixo{grid-template-columns:1fr}}
 .legenda{display:grid;gap:10px}
 .legenda div{display:flex;gap:12px;align-items:center;font-size:14.5px}
 .legenda i{width:14px;height:14px;border-radius:50%;flex:none}
-.sua-ia{border:1px solid #2a3150;border-radius:18px;padding:16px;background:#0f1426;display:grid;gap:12px;align-content:start}
+.sua-ia{display:grid;gap:12px;align-content:start}
 .sua-ia .pilula{background:#0c1122;color:#eeeae0;border-color:#2a3150}
 .sua-ia .pilula[aria-pressed="true"]{border-color:#e3bf74;background:rgba(227,191,116,.14)}
 .sua-ia p{font-size:15px;color:#d5d8e3;min-height:3em}
@@ -459,6 +479,7 @@ section{padding-block:clamp(80px,11vw,150px)}
 .exp-busca.digitando input{caret-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.exp-demo .vivo i{animation:none}}
 /* Quasar: ronda pelos prompts provados */
+.q-ronda[hidden]{display:none!important}
 .q-ronda{border:1px solid #2a3150;border-radius:22px;background:#0b1020;padding:clamp(16px,2.6vw,24px);display:grid;gap:12px}
 .q-ronda-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .q-ronda-top .eyebrow{color:#e3bf74}
@@ -481,33 +502,31 @@ section{padding-block:clamp(80px,11vw,150px)}
 
 
 /* ---------- 5d. o diferencial: curadoria em camadas, a equipe e os 4 pilares (04/dez) ---------- */
-.camadas{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,4vw,56px);align-items:center;margin:clamp(10px,2vw,20px) 0 clamp(40px,6vw,70px)}
+.camadas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,6vw,96px);align-items:center;margin:clamp(10px,2vw,20px) 0 clamp(40px,6vw,70px)}
 @media (max-width:900px){.camadas{grid-template-columns:1fr}}
 .cam-num{font:400 clamp(44px,12vw,120px)/.95 var(--display);max-width:100%;overflow-wrap:anywhere;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.cam-rot{font-size:clamp(16px,1.6vw,19px);color:var(--fg);margin-top:10px;min-height:2.8em;max-width:34ch}
+.cam-rot{font-size:clamp(16px,1.6vw,19px);color:var(--fg);margin-top:10px;max-width:34ch}
+.cam-txt{margin:18px 0 0;max-width:46ch;min-height:7.8em;font-size:16px;line-height:1.55;color:var(--muted)}
+@media (max-width:900px){.cam-txt{min-height:9.4em}}
 .cam-quem{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-.equipe{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.membro{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);cursor:pointer;transition:border-color .25s,background-color .25s;overflow:hidden}
-.membro .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
-.membro .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.membro b{font-size:16px}.membro b small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:8px}
-.membro p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
-.membro::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.membro.foco{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
-.membro.foco::after{animation:lei-barra 3.2s linear forwards}
-.membro.foco p{color:var(--fg)}
-.membro .av-btn{grid-column:2;justify-self:start;margin-top:6px;border:1px solid var(--accent);background:none;color:var(--accent);font:600 13.5px var(--body);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer}
+.equipe{list-style:none;margin:0;padding:0;position:relative}
+.equipe::before{content:"";position:absolute;left:6px;top:34px;bottom:34px;width:1px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.membro{position:relative;padding:13px 0 13px 40px;cursor:pointer;color:var(--muted);transition:color .35s}
+.membro::before{content:"";position:absolute;left:0;top:28px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);transition:background-color .35s,box-shadow .35s}
+.membro b{font:400 clamp(30px,3.4vw,44px)/1.1 var(--display);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.membro b small{font:400 15px var(--body)}
+.membro:hover,.membro.foco{color:var(--fg)}
+.membro.foco::before{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent),0 0 24px var(--accent)}
+.membro .av-btn{display:block;margin-top:10px;border:1px solid var(--accent);background:none;color:var(--accent);font:600 13.5px var(--body);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer}
 .bastidor{grid-column:2;font-size:12.5px;color:var(--muted)}
-.pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:clamp(40px,6vw,70px)}
-@media (max-width:900px){.pilares{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.pilares{grid-template-columns:1fr}}
-.pilar{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--panel);display:grid;gap:8px;align-content:start;opacity:0;transform:translateY(12px);transition:opacity .5s var(--sai),transform .5s var(--sai)}
+.pilares{margin-bottom:clamp(50px,7vw,90px);border-top:1px solid var(--line)}
+.pilar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:6px clamp(24px,6vw,96px);align-items:baseline;padding:clamp(18px,2.4vw,28px) 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(12px);transition:opacity .6s var(--sai),transform .6s var(--sai)}
+.pilar b{font:400 clamp(30px,4.4vw,58px)/1.02 var(--display);letter-spacing:-.01em}
+.pilar p{margin:0;font-size:16px;line-height:1.55;color:var(--muted);max-width:46ch}
+@media (max-width:760px){.pilar{grid-template-columns:1fr}}
 .pilares.on .pilar{opacity:1;transform:none}
-.pilares.on .pilar:nth-child(2){transition-delay:.08s}.pilares.on .pilar:nth-child(3){transition-delay:.16s}.pilares.on .pilar:nth-child(4){transition-delay:.24s}
-.pilar svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.2s var(--sai) .2s}
-.pilares.on .pilar svg{stroke-dashoffset:0}
-.pilar b{font-size:16px}.pilar p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
-@media (prefers-reduced-motion:reduce){.pilar{opacity:1!important;transform:none!important}.pilar svg{stroke-dashoffset:0!important}.membro.foco::after{animation:none;transform:scaleX(1)}}
+.pilares.on .pilar:nth-child(2){transition-delay:.1s}.pilares.on .pilar:nth-child(3){transition-delay:.2s}.pilares.on .pilar:nth-child(4){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.pilar{opacity:1!important;transform:none!important}}
 /* ---------- 5e. Nebulosa: o acervo além das skills (04/dez) ---------- */
 .neb-tipos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 @media (max-width:700px){.neb-tipos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.neb-tipos::-webkit-scrollbar{display:none}.neb-tipos .pilula{flex:none}}
@@ -591,21 +610,24 @@ section{padding-block:clamp(80px,11vw,150px)}
 @media (prefers-reduced-motion:reduce){.bc-corpo,.bc-skills li{animation:none}}
 
 /* ---------- preço, ajuda, chat, rodapé (iguais ao site aprovado) ---------- */
-.preco{max-width:580px;margin-inline:auto;padding:clamp(24px,4vw,40px);display:grid;gap:20px;justify-items:center;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:24px}
+.preco{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(34px,6vw,96px);align-items:start}
+.preco>div{display:grid;gap:22px;justify-items:start}
+@media (max-width:900px){.preco{grid-template-columns:1fr}}
 .regioes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px}
 .regioes button{border:0;background:none;color:var(--muted);font:500 13px var(--body);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
 .regioes button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 @media (max-width:760px){.regioes{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;width:100%;max-width:340px}}
-.valor{font:400 clamp(72px,12vw,120px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.valor{font:400 clamp(88px,17vw,216px)/.86 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .inclui{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--muted)}
 .inclui li::before{content:"✦  ";color:var(--accent)}
-.degraus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.degraus li{border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:14px;padding:12px 8px;display:grid;gap:4px;opacity:.62}
-.degraus li.agora{opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.degraus b{font:400 clamp(20px,4.6vw,26px)/1 var(--display);font-variant-numeric:tabular-nums}
-.degraus span{font-size:12.5px;color:var(--muted);line-height:1.3}
-.degraus .selo{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-@media (max-width:420px){.degraus{gap:6px}.degraus li{padding:10px 4px}}
+.degraus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;width:100%;border-bottom:1px solid var(--accent)}
+.degraus li{display:grid;gap:5px;align-content:start;padding:14px 10px 14px 14px;border-top:1px solid var(--accent);border-left:1px solid var(--accent);height:188px;color:var(--muted)}
+.degraus li:nth-child(2){height:248px}.degraus li:nth-child(3){height:308px;border-right:1px solid var(--accent)}
+.degraus li.agora{background:linear-gradient(color-mix(in srgb,var(--accent) 26%,transparent),transparent);color:var(--fg)}
+.degraus b{font:400 clamp(25px,3vw,38px)/1 var(--display);font-variant-numeric:tabular-nums}
+.degraus span{font-size:13px;line-height:1.35}
+.degraus .selo{color:var(--accent)}
+@media (max-width:420px){.degraus li{padding:10px 6px 10px 8px;height:204px}.degraus li:nth-child(2){height:244px}.degraus li:nth-child(3){height:284px}}
 details{border-bottom:1px solid var(--line);padding-block:16px;max-width:780px}
 summary{cursor:pointer;font-weight:500;font-size:17px;min-height:28px}
 details p{color:var(--muted);margin-top:8px;max-width:62ch}
@@ -791,6 +813,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
     <div class="eyebrow" data-pt="MCP · o Skillastrum dentro da sua IA" data-en="MCP · Skillastrum inside your AI">MCP · o Skillastrum dentro da sua IA</div>
     <h2 data-pt="Você pede o trabalho. A sua IA escolhe a skill sozinha." data-en="You ask for the work. Your AI picks the skill on its own.">Você pede o trabalho. A sua IA escolhe a skill sozinha.</h2>
     <p class="lede" data-pt="É como pôr um livro de receitas ao lado da sua IA: a cada etapa do seu projeto, ela procura entre as skills testadas, aplica a certa e diz qual usou." data-en="It's like putting a recipe book next to your AI: at each step of your project it searches the tested skills, applies the right one and tells you which it used.">É como pôr um livro de receitas ao lado da sua IA: a cada etapa do seu projeto, ela procura entre as skills testadas, aplica a certa e diz qual usou.</p>
+    <svg class="cabo" viewBox="0 0 840 64" aria-hidden="true"><path d="M4 32C60 32 70 56 130 56S210 20 270 24s70 8 100 8"/><path d="M370 20h22c9 0 14 5 14 12s-5 12-14 12h-22zM406 26h14M406 38h14"/><path d="M446 18h-14v28h14c9 0 16-6 16-14s-7-14-16-14Z"/><path d="M462 32c50 0 60-22 120-22s70 40 130 40 60-18 100-18"/><circle class="cheio" cx="4" cy="32" r="5"/><path class="cheio" d="m824 18 3.5 10.5L838 32l-10.5 3.5L824 46l-3.5-10.5L810 32l10.5-3.5Z"/></svg>
     <ol class="mcp-oque">
       <li><b data-pt="O que é" data-en="What it is">O que é</b><span data-pt="MCP (Model Context Protocol) é a tomada padrão que liga programas à sua IA. O Skillastrum tem a dele." data-en="MCP (Model Context Protocol) is the standard plug that connects programs to your AI. Skillastrum has its own.">MCP (Model Context Protocol) é a tomada padrão que liga programas à sua IA. O Skillastrum tem a dele.</span></li>
       <li><b data-pt="Como liga" data-en="How it connects">Como liga</b><span data-pt="Uma vez só: com um clique no programa do Skillastrum (Claude Code, Codex e outros) ou colando o endereço do Skillastrum na sua IA (Claude, ChatGPT Plus, Mistral). Os passos de cada uma estão logo abaixo." data-en="Just once: one click in the Skillastrum program (Claude Code, Codex and others) or by pasting the Skillastrum address into your AI (Claude, ChatGPT Plus, Mistral). Each one's steps are right below.">Uma vez só: com um clique no programa do Skillastrum (Claude Code, Codex e outros) ou colando o endereço do Skillastrum na sua IA (Claude, ChatGPT Plus, Mistral). Os passos de cada uma estão logo abaixo.</span></li>
@@ -817,7 +840,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   </div>
   <!-- conectar:inicio -->
 <div class="conectar" id="conectar">
-  <div class="cx-head"><h3 class="cx-titulo" data-pt="Como ligar a sua IA" data-en="How to connect your AI">Como ligar a sua IA</h3><p class="cx-intro" data-pt="Escolha a empresa da sua IA. Cada cartão diz o que é o produto e quanto trabalho dá para ligar." data-en="Pick your AI’s company. Each card says what the product is and how much work it takes to connect.">Escolha a empresa da sua IA. Cada cartão diz o que é o produto e quanto trabalho dá para ligar.</p></div>
+  <div class="cx-head"><h3 class="cx-titulo" data-pt="Como ligar a sua IA" data-en="How to connect your AI">Como ligar a sua IA</h3><p class="cx-intro" data-pt="Escolha a empresa da sua IA. Cada linha diz o que é o produto e quanto trabalho dá para ligar." data-en="Pick your AI’s company. Each line says what the product is and how much work it takes to connect.">Escolha a empresa da sua IA. Cada linha diz o que é o produto e quanto trabalho dá para ligar.</p></div>
   <ul class="cx-legenda"><li class="c-clique"><b class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</b><span data-pt="O programa do Skillastrum liga sozinho e só grava depois do seu “Confirmar”." data-en="The Skillastrum app connects it for you and only saves after you tap “Confirm”.">O programa do Skillastrum liga sozinho e só grava depois do seu “Confirmar”.</span></li><li class="c-endereco"><b class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</b><span data-pt="Sem instalar nada: cole o endereço do Skillastrum uma vez." data-en="Nothing to install: paste the Skillastrum address once.">Sem instalar nada: cole o endereço do Skillastrum uma vez.</span></li><li class="c-pacote"><b class="cx-canal" data-pt="Só pacote" data-en="Package only">Só pacote</b><span data-pt="Não é conexão: é uma cópia das skills. Não atualiza sozinha." data-en="Not a connection: a copy of the skills. It doesn’t update itself.">Não é conexão: é uma cópia das skills. Não atualiza sozinha.</span></li></ul>
   <div class="cx-abas" role="tablist" aria-label="Empresas / Companies"><button type="button" role="tab" class="cx-aba" id="cx-t-claude" aria-controls="cx-p-claude" aria-selected="true" tabindex="0"><b data-pt="Claude" data-en="Claude">Claude</b><small data-pt="3 provados · 1 em teste" data-en="3 proven · 1 being tested">3 provados · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-openai" aria-controls="cx-p-openai" aria-selected="false" tabindex="-1"><b data-pt="ChatGPT" data-en="ChatGPT">ChatGPT</b><small data-pt="2 provados · 1 em teste" data-en="2 proven · 1 being tested">2 provados · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-google" aria-controls="cx-p-google" aria-selected="false" tabindex="-1"><b data-pt="Gemini" data-en="Gemini">Gemini</b><small data-pt="2 provados · 1 em teste" data-en="2 proven · 1 being tested">2 provados · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-mistral" aria-controls="cx-p-mistral" aria-selected="false" tabindex="-1"><b data-pt="Mistral" data-en="Mistral">Mistral</b><small data-pt="1 provado · 1 em teste" data-en="1 proven · 1 being tested">1 provado · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-outros" aria-controls="cx-p-outros" aria-selected="false" tabindex="-1"><b data-pt="Outros" data-en="Others">Outros</b><small data-pt="0 provados · 4 em teste" data-en="0 proven · 4 being tested">0 provados · 4 em teste</small></button></div>
   <div class="cx-paineis">
@@ -876,14 +899,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
     <p class="lede" data-pt="Skills, prompts, comandos e conectores: quanto mais, melhor. Só não entra o que está vazio, não funciona, não pode ser usado pela licença ou traz vírus e código malicioso. Cada item faz uma tarefa de verdade antes de chegar até você." data-en="Skills, prompts, commands and connectors: the more, the better. We only keep out what is empty, doesn't work, can't be used under its licence, or carries viruses and malicious code. Every item does a real task before it reaches you.">Skills, prompts, comandos e conectores: quanto mais, melhor. Só não entra o que está vazio, não funciona, não pode ser usado pela licença ou traz vírus e código malicioso. Cada item faz uma tarefa de verdade antes de chegar até você.</p>
   </div>
   <div class="camadas surge" id="camadas">
-    <div><div class="cam-num" id="cam-num" aria-live="polite"></div><div class="cam-quem" id="cam-quem"></div><p class="cam-rot" id="cam-rot"></p></div>
+    <div><div class="cam-num" id="cam-num" aria-live="polite"></div><div class="cam-quem" id="cam-quem"></div><p class="cam-rot" id="cam-rot"></p><p class="cam-txt" id="cam-txt"></p></div>
     <ol class="equipe" id="equipe"></ol>
   </div>
   <div class="pilares" id="pilares">
-    <div class="pilar"><svg viewBox="0 0 32 32"><path d="M4 6h24l-9 11v8l-6 3V17z"/></svg><b data-pt="Curadoria rígida" data-en="Strict curation">Curadoria rígida</b><p data-pt="Cinco camadas, cada uma com um responsável. Tudo o que funciona e é seguro chega até você." data-en="Five layers, each with someone in charge. Everything that works and is safe reaches you.">Cinco camadas, cada uma com um responsável. Tudo o que funciona e é seguro chega até você.</p></div>
-    <div class="pilar"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 4 4 7-8"/></svg><b data-pt="Segurança em primeiro lugar" data-en="Security first">Segurança em primeiro lugar</b><p data-pt="Só texto, nada instalado. Varredura antes de entrar. As 5 leis estão logo abaixo." data-en="Text only, nothing installed. Scanned before it gets in. The 5 rules are just below.">Só texto, nada instalado. Varredura antes de entrar. As 5 leis estão logo abaixo.</p></div>
-    <div class="pilar"><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/><path d="M4 4l24 24"/></svg><b data-pt="Funciona sem internet" data-en="Works offline">Funciona sem internet</b><p data-pt="As skills ficam no seu aparelho. Seus dados ficam com você; nada é coletado." data-en="Skills live on your device. Your data stays with you; nothing is collected.">As skills ficam no seu aparelho. Seus dados ficam com você; nada é coletado.</p></div>
-    <div class="pilar"><svg viewBox="0 0 32 32"><path d="M18 3 7 18h8l-2 11 12-16h-8z"/></svg><b data-pt="Fácil e automático" data-en="Easy and automatic">Fácil e automático</b><p data-pt="Sem programar: copie e cole, ou ligue o MCP uma vez e a sua IA busca sozinha." data-en="No coding: copy and paste, or connect MCP once and your AI looks things up on its own.">Sem programar: copie e cole, ou ligue o MCP uma vez e a sua IA busca sozinha.</p></div>
+    <div class="pilar"><b data-pt="Curadoria rígida" data-en="Strict curation">Curadoria rígida</b><p data-pt="Cinco camadas, cada uma com um responsável. Tudo o que funciona e é seguro chega até você." data-en="Five layers, each with someone in charge. Everything that works and is safe reaches you.">Cinco camadas, cada uma com um responsável. Tudo o que funciona e é seguro chega até você.</p></div>
+    <div class="pilar"><b data-pt="Segurança em primeiro lugar" data-en="Security first">Segurança em primeiro lugar</b><p data-pt="Só texto, nada instalado. Varredura antes de entrar. As 5 leis estão logo abaixo." data-en="Text only, nothing installed. Scanned before it gets in. The 5 rules are just below.">Só texto, nada instalado. Varredura antes de entrar. As 5 leis estão logo abaixo.</p></div>
+    <div class="pilar"><b data-pt="Funciona sem internet" data-en="Works offline">Funciona sem internet</b><p data-pt="As skills ficam no seu aparelho. Seus dados ficam com você; nada é coletado." data-en="Skills live on your device. Your data stays with you; nothing is collected.">As skills ficam no seu aparelho. Seus dados ficam com você; nada é coletado.</p></div>
+    <div class="pilar"><b data-pt="Fácil e automático" data-en="Easy and automatic">Fácil e automático</b><p data-pt="Sem programar: copie e cole, ou ligue o MCP uma vez e a sua IA busca sozinha." data-en="No coding: copy and paste, or connect MCP once and your AI looks things up on its own.">Sem programar: copie e cole, ou ligue o MCP uma vez e a sua IA busca sozinha.</p></div>
   </div>
   <div class="lab surge">
     <div class="esteira" id="esteira" aria-live="polite"><span class="rot" data-pt="Na bancada agora" data-en="On the bench now">Na bancada agora</span></div>
@@ -901,8 +924,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
       <h3 style="font-size:clamp(30px,4vw,48px)" data-pt="Funciona na sua IA? Olhe a luz." data-en="Does it work on your AI? Check the light.">Funciona na sua IA? Olhe a luz.</h3>
       <p class="lede" data-pt="Tudo no Skillastrum já é testado. Nos prompts, o Quasar vai além: manda o mesmo pedido ao Claude, ao ChatGPT e ao Gemini, confere os 3 critérios em cada resposta e guarda a resposta como prova. Passou, a luz daquela IA acende." data-en="Everything in Skillastrum is already tested. For prompts, Quasar goes further: it sends the same request to Claude, ChatGPT and Gemini, checks the 3 criteria in each answer and keeps the answer as proof. If it passes, that AI's light turns on.">Tudo no Skillastrum já é testado. Nos prompts, o Quasar vai além: manda o mesmo pedido ao Claude, ao ChatGPT e ao Gemini, confere os 3 critérios em cada resposta e guarda a resposta como prova. Passou, a luz daquela IA acende.</p>
     </div>
-    <div class="q-pedido"><canvas id="nucleo" aria-hidden="true"></canvas><div><b id="q-nome"></b><p id="q-caso"></p></div></div>
-    <div class="q-ias" id="q-ias"></div>
+    <div class="esp" id="q-ias"><svg id="q-raios" aria-hidden="true"></svg>
+      <div class="q-pedido"><canvas id="nucleo" aria-hidden="true"></canvas><div><b id="q-nome"></b><p id="q-caso"></p></div></div>
+      <ul class="esp-crit" id="q-crit"></ul>
+      <div class="esp-res" id="q-res"></div></div>
     <p class="q-conclusao" id="q-conc"></p>
     <button type="button" class="q-rever" id="q-rever" data-pt="↻ Ver a prova de novo" data-en="↻ Replay the proof">↻ Ver a prova de novo</button>
     <div class="q-ronda" id="q-ronda" hidden>
@@ -960,11 +985,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 </div></section>
 
 <section id="preco"><div class="wrap">
-  <div class="head" style="margin-inline:auto;text-align:center;justify-items:center">
+  <div class="head">
     <div class="eyebrow" data-pt="Preço" data-en="Price">Preço</div>
     <h2 data-pt="Paga uma vez. É seu." data-en="Pay once. It's yours.">Paga uma vez. É seu.</h2>
   </div>
-  <div class="preco panel">
+  <div class="preco"><div>
     <div class="regioes" role="group" aria-label="Região / Region">
       <button type="button" data-r="uk" aria-pressed="false" data-pt="Reino Unido" data-en="United Kingdom">Reino Unido</button>
       <button type="button" data-r="eu" aria-pressed="false" data-pt="Europa" data-en="Europe">Europa</button>
@@ -972,8 +997,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
       <button type="button" data-r="br" aria-pressed="true" data-pt="Brasil" data-en="Brazil">Brasil</button>
     </div>
     <div class="valor" id="valor">R$29,20</div>
+    <p style="margin:0"><a class="btn primary" href="lista-de-espera.html" data-pt="Entrar na lista de espera (grátis)" data-en="Join the waitlist (free)">Entrar na lista de espera (grátis)</a></p>
     <p class="garantia"><b data-pt="Garantia de 14 dias" data-en="14-day guarantee">Garantia de 14 dias</b><span data-pt="Não gostou? Devolvemos o seu dinheiro, sem perguntas." data-en="Don't like it? We refund you, no questions asked.">Não gostou? Devolvemos o seu dinheiro, sem perguntas.</span></p>
-    <p id="vagas-fundador" class="muted" hidden style="margin:6px 0 0;text-align:center"></p>
+    <p id="vagas-fundador" class="muted" hidden style="margin:0"></p>
+    </div><div>
     <ol class="degraus" aria-label="Preço em degraus / Price steps">
       <li class="agora"><span class="selo" data-pt="Agora" data-en="Now">Agora</span><b data-d="0">R$29,20</b><span data-pt="até a compra 4.000 · os 400 primeiros têm atualizações para sempre" data-en="up to purchase 4,000 · the first 400 get updates forever">até a compra 4.000 · os 400 primeiros têm atualizações para sempre</span></li>
       <li><span class="selo" data-pt="Depois" data-en="Next">Depois</span><b data-d="1">R$55,57</b><span data-pt="da compra 4.001 à 40.000" data-en="purchases 4,001 to 40,000">da compra 4.001 à 40.000</span></li>
@@ -986,9 +1013,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
       <li data-pt="Português e inglês · funciona offline · não coleta seus dados" data-en="English and Portuguese · works offline · collects no data">Português e inglês · funciona offline · não coleta seus dados</li>
     </ul>
     <p class="ritmo" data-pt="No último mês entraram, em média, 192 skills e 385 itens por semana (skills, prompts, comandos, conectores, repositórios, plugins e kits), todos revisados antes. É o ritmo medido em 18/dez/2026, não um número garantido para cada semana." data-en="Over the last month, an average of 192 skills and 385 items a week came in (skills, prompts, commands, connectors, repositories, plugins and kits), all reviewed first. That is the pace measured on 18 Dec 2026, not a number guaranteed for every week.">No último mês entraram, em média, 192 skills e 385 itens por semana (skills, prompts, comandos, conectores, repositórios, plugins e kits), todos revisados antes. É o ritmo medido em 18/dez/2026, não um número garantido para cada semana.</p>
-    <p style="text-align:center;margin:14px 0 4px"><a class="btn primary" href="lista-de-espera.html" data-pt="Entrar na lista de espera (grátis)" data-en="Join the waitlist (free)">Entrar na lista de espera (grátis)</a></p>
     <p class="muted" style="font-size:14px" data-pt="Licença pessoal. Cada skill foi revisada e testada antes de chegar até você. Quem repassa entrega de graça a própria vantagem — e o amigo de hoje passa a competir com você amanhã, com as ferramentas que você pagou." data-en="Personal licence. Every skill was reviewed and tested before it reached you. Passing it on gives your edge away for free — and today's friend competes with you tomorrow, with the tools you paid for.">Licença pessoal. Cada skill foi revisada e testada antes de chegar até você. Quem repassa entrega de graça a própria vantagem — e o amigo de hoje passa a competir com você amanhã, com as ferramentas que você pagou.</p>
-  </div>
+  </div></div>
 </div></section>
 
 <section id="ajuda"><div class="wrap">
@@ -1063,8 +1089,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261222-235410"></script>
-<script src="site2-dados.js?v=20261222-235410"></script>
+<script src="novidades-dados.js?v=20261223-003146"></script>
+<script src="site2-dados.js?v=20261223-003146"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1199,7 +1225,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261222-235410"+(window.SKILLASTRUM_VERSAO&&window.SKILLASTRUM_VERSAO!=="site2-previa"?"?v="+window.SKILLASTRUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLASTRUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261223-003146"+(window.SKILLASTRUM_VERSAO&&window.SKILLASTRUM_VERSAO!=="site2-previa"?"?v="+window.SKILLASTRUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLASTRUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1225,7 +1251,7 @@ const vit={i:0,token:0,pausa:false,visivel:false};const espV=relogio(vit);
 function abasV(){const a=$("abas");a.textContent="";V.forEach((s,k)=>{const t=VT[s.id];if(!t)return;const b=mk("button","pilula",X(t.aba[0],t.aba[1]));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-pressed",String(k===vit.i));b.setAttribute("aria-selected",String(k===vit.i));b.append(mk("i","prog"));b.onclick=()=>{vit.i=k;iniciarV();};a.append(b);});}
 const CENAS={
   "ds-polimento-de-interface":async(p,s,e)=>{
-    const c=mk("div","cmp");c.replaceChildren(marcacaoFixa(`<div class="lado antes lg-a"><span class="rotulo">${X("Antes","Before")}</span><h5>Bem-vindo!!</h5><p>${X("Entre na sua conta","Sign in to your account")}</p><div class="campo">${X("e-mail","email")}</div><div class="campo">${X("senha","password")}</div><span class="b">${X("Entrar","Sign in")}</span><span class="b">Google</span><span class="b">${X("Criar conta","Create account")}</span></div>
+    const c=mk("div","cmp");c.replaceChildren(marcacaoFixa(`<div class="lado antes lg-a"><span class="rotulo">${X("Antes","Before")}</span><h5>${X("Bem-vindo!!","Welcome!!")}</h5><p>${X("Entre na sua conta","Sign in to your account")}</p><div class="campo">${X("e-mail","email")}</div><div class="campo">${X("senha","password")}</div><span class="b">${X("Entrar","Sign in")}</span><span class="b">Google</span><span class="b">${X("Criar conta","Create account")}</span></div>
       <div class="lado depois lg-d"><span class="rotulo">${X("Depois","After")}</span><h5>${X("Bem-vindo de volta","Welcome back")}</h5><p>${X("Entre para ver seus pedidos.","Sign in to see your orders.")}</p><label>E-mail</label><div class="campo">voce@email.com</div><label>${X("Senha","Password")}</label><div class="campo">••••••••</div><span class="b1">${X("Entrar","Sign in")}</span><span class="b2">${X("Continuar com Google","Continue with Google")}</span><div class="lk">${X("Criar conta","Create account")}</div></div><div class="alca"></div>`));
     c.setAttribute("role","img");c.setAttribute("aria-label",X("Tela de login antes e depois. Arraste para comparar.","Login screen before and after. Drag to compare."));
     p.append(c,mk("span","muted",X("Arraste para comparar","Drag to compare")));
@@ -1399,31 +1425,40 @@ aoIdioma.push(()=>{bancadaNumeros();banc.token++;rodarB();});
 
 /* ---------- 5b. Quasar: o mesmo prompt nas 3 IAs (respostas de verdade, guardadas como prova) ---------- */
 const Q=D.quasar||null;
-const RESP=()=>({   // resumo fiel das respostas guardadas: execucao-nebulosa-2026-12-02.md (Claude), nebulosa/chatgpt/ponto-de-equilibrio.md (ChatGPT, 07/12) e nebulosa/gemini/ponto-de-equilibrio.md (Gemini)
-  claude:X("Faltou o seu salário: supus <strong>R$ 3.000</strong>.\nMargem por venda: <strong>R$ 10,44</strong>.\nEquilíbrio: <strong>934 vendas por mês</strong>, cerca de <strong>36 por dia</strong>.\nMelhor alavanca: preço +5%.","Your salary was missing: I assumed <strong>R$ 3,000</strong>.\nMargin per sale: <strong>R$ 10.44</strong>.\nBreak-even: <strong>934 sales a month</strong>, about <strong>36 a day</strong>.\nBest lever: price +5%."),
-  chatgpt:X("Faltou o seu salário: supus <strong>R$ 2.000</strong>.\nMargem por venda: <strong>R$ 10,44</strong>.\nEquilíbrio: <strong>839 vendas por mês</strong>, cerca de <strong>33 por dia</strong>.\nMelhor alavanca: preço +5%.","Your salary was missing: I assumed <strong>R$ 2,000</strong>.\nMargin per sale: <strong>R$ 10.44</strong>.\nBreak-even: <strong>839 sales a month</strong>, about <strong>33 a day</strong>.\nBest lever: price +5%."),
-  gemini:X("Faltou o seu salário: supus <strong>R$ 2.500</strong>.\nMargem por venda: <strong>R$ 10,44</strong>.\nEquilíbrio: <strong>886 vendas por mês</strong>, cerca de <strong>30 por dia</strong>.\nMelhor alavanca: preço +5%.","Your salary was missing: I assumed <strong>R$ 2,500</strong>.\nMargin per sale: <strong>R$ 10.44</strong>.\nBreak-even: <strong>886 sales a month</strong>, about <strong>30 a day</strong>.\nBest lever: price +5%."),
-});
+// números das respostas guardadas: execucao-nebulosa-2026-12-02.md (Claude), nebulosa/chatgpt/ponto-de-equilibrio.md (ChatGPT, 07/12) e nebulosa/gemini/ponto-de-equilibrio.md (Gemini)
+const RESP={claude:{mes:934,dia:36,sal:3000},chatgpt:{mes:839,dia:33,sal:2000},gemini:{mes:886,dia:30,sal:2500}};
 const qz={token:0,pausa:false,visivel:false,rodou:false};const espQ=relogio(qz);
 const IAS3=[["claude","Claude","--claude"],["chatgpt","ChatGPT","--gpt"],["gemini","Gemini","--gem"]];
+const svgQ=(n,a={})=>{const e=document.createElementNS("http://www.w3.org/2000/svg",n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+let desenhoQ=null;   // o que está na tela: { cols:[{g,passou,marcas}] }
+function raiosQ(){   // mede a página e traça: do núcleo, um raio por IA, atravessando os critérios
+  const s=$("q-raios"),box=$("q-ias"),o=box.getBoundingClientRect();if(!desenhoQ||!o.width)return;const pe=matchMedia("(max-width:980px)").matches;
+  const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-o.left,y:b.top-o.top,w:b.width,h:b.height};},n=r($("nucleo")),cx=n.x+n.w/2,cy=n.y+n.h/2,F=[...$("q-crit").children].map(r),res=[...$("q-res").children].map(e=>({b:r(e),n:r(e.querySelector(".num"))}));
+  s.setAttribute("viewBox",`0 0 ${o.width} ${o.height}`);s.querySelectorAll(".filtro").forEach((l,k)=>{const f=F[k];const p=pe?{x1:0,x2:o.width,y1:f.y+f.h,y2:f.y+f.h}:{x1:f.x+.5,x2:f.x+.5,y1:f.y+f.h,y2:res[2].b.y+res[2].b.h};for(const a in p)l.setAttribute(a,p[a]);});
+  desenhoQ.cols.forEach((c,k)=>{let d;const q=res[k];
+    if(pe){const x=q.b.x+q.b.w/2,y1=F[0].y-10,y2=q.b.y-10;d=`M${cx} ${cy}C${cx} ${cy+(y1-cy)*.6} ${x} ${cy+(y1-cy)*.45} ${x} ${y1}L${x+.01} ${y2}`;c.marcas.forEach((m,i)=>{const y=F[i].y+F[i].h;m.setAttribute("d",`M${x-11} ${y}h22`);});}
+    else{const y=q.n.y+q.n.h/2,x1=F[0].x-6,x2=q.b.x-16;d=`M${cx} ${cy}C${cx+(x1-cx)*.55} ${cy} ${cx+(x1-cx)*.5} ${y} ${x1} ${y}L${x2} ${y+.01}`;c.marcas.forEach((m,i)=>m.setAttribute("d",`M${F[i].x+.5} ${y-13}v26`));}
+    c.g.querySelectorAll(".raio").forEach(p=>p.setAttribute("d",d));const gr=c.g.querySelector("linearGradient"),fim=pe?{x1:cx,y1:cy,x2:cx,y2:F[0].y}:{x1:cx,y1:cy,x2:F[0].x,y2:cy};for(const a in fim)gr.setAttribute(a,fim[a]);});}
 async function rodarQ(){
-  if(!Q){$("quasar").hidden=true;return;}const ex=Q.exemplo,R=RESP();
-  $("q-nome").textContent=EN()?ex.nomeEn:ex.nome;$("q-caso").textContent=X("O caso: ","The case: ")+(EN()?ex.tarefaEn:ex.tarefa);$("q-conc").textContent="";
-  const box=$("q-ias");box.textContent="";
-  const cols=IAS3.map(([id,nome,cor])=>{const s=ex.selo[id],passou=s&&(s.estado==="aprovado"||s.estado==="ressalva");
-    const c=mk("div","q-ia");c.style.setProperty("--c",`var(${cor})`);const cab=mk("div","cab");cab.append(mk("b",null,nome),mk("i","lampada"));c.append(cab);
-    if(passou&&R[id]){c.append(mk("div","resp"));const ul=mk("ul","crit");(EN()?ex.criteriosEn:ex.criterios).forEach(t=>ul.append(mk("li",null,t)));c.append(ul,mk("span","data",""));}
-    else{const fl=mk("div","fila");fl.replaceChildren(marcacaoFixa('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>'));fl.append(mk("span",null,X("Ainda não testado no "+nome+". Os testes nessa IA entram nas rodadas noturnas, poucos por noite.","Not tested on "+nome+" yet. Tests on this AI run in the nightly rounds, a few per night.")));c.append(fl);}
-    box.append(c);return{c,id,s,passou};});
+  if(!Q){$("quasar").hidden=true;return;}const ex=Q.exemplo,svg=$("q-raios");
+  $("q-nome").textContent=EN()?ex.nomeEn:ex.nome;$("q-caso").textContent=EN()?ex.tarefaEn:ex.tarefa;$("q-conc").textContent="";
+  const cr=$("q-crit"),rs=$("q-res");cr.textContent=rs.textContent=svg.textContent="";(EN()?ex.criteriosEn:ex.criterios).forEach(c=>{cr.append(mk("li",null,c));svg.append(svgQ("line",{class:"filtro"}));});
+  const cols=IAS3.map(([id,nome,cor])=>{const s=ex.selo[id],R=RESP[id],passou=!!(s&&(s.estado==="aprovado"||s.estado==="ressalva")&&R),e=mk("div","esp-r");e.style.setProperty("--c",`var(${cor})`);
+    e.append(mk("b",null,nome),mk("span","num",passou?fmt(R.mes):"—"));
+    if(passou)e.append(mk("span","un",X("vendas por mês","sales a month")),mk("small",null,X(`${R.dia} por dia, com salário de R$\u00a0${fmt(R.sal)}`,`${R.dia} a day, with a salary of R$\u00a0${fmt(R.sal)}`)),mk("small","dt",X("Prova de ","Proof from ")+dataBR(s.data)));
+    else e.append(mk("small",null,X("Ainda não testado nessa IA.","Not tested on this AI yet.")));rs.append(e);
+    const g=svgQ("g"),gr=svgQ("linearGradient",{id:"q-g-"+id,gradientUnits:"userSpaceOnUse"});gr.append(svgQ("stop",{"stop-color":"#fff4dc"}),svgQ("stop",{offset:"1"}));gr.lastChild.style.stopColor=`var(${cor})`;g.append(gr,svgQ("path",{class:"raio halo",pathLength:1,stroke:`url(#q-g-${id})`}),svgQ("path",{class:"raio",pathLength:1,stroke:`url(#q-g-${id})`}));
+    const marcas=ex.criterios.map(()=>{const m=svgQ("path",{class:"marca"});m.style.stroke="#fff4dc";g.append(m);return m;});svg.append(g);return{id,g,e,passou,marcas};});
+  desenhoQ={cols};raiosQ();
   try{
     await espQ(500);
-    for(const k of cols){if(!k.passou||!R[k.id])continue;const r=k.c.querySelector(".resp"),txt=R[k.id];
-      if(REDUZ)r.replaceChildren(marcacaoFixa(txt));else{const pl=txt.split(/(\s+)/);let acc="";for(const w of pl){acc+=w;r.replaceChildren(marcacaoFixa(acc));if(w.trim())await espQ(28);}}
-      for(const li of k.c.querySelectorAll(".crit li")){await espQ(320);li.classList.add("ok");}
-      k.c.querySelector(".data").textContent=X("Prova guardada · ","Proof kept · ")+dataBR(k.s.data);await espQ(250);k.c.classList.add("acesa");await espQ(500);}
-    $("q-conc").textContent=(()=>{const k=cols.filter(x=>x.passou&&R[x.id]).length;return k>=3?X("As três acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","All three got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure."):X("As duas acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","Both got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure.");})();
+    for(const k of cols){if(!k.passou)continue;k.g.classList.add("on");await espQ(620);
+      for(let i=0;i<k.marcas.length;i++){k.marcas[i].classList.add("on");cr.children[i].classList.add("ok");await espQ(230);}
+      k.e.classList.add("on");await espQ(260);}
+    const n=cols.filter(k=>k.passou).length;$("q-conc").textContent=n>=3?X("As três acertaram a conta. O número muda porque cada uma supôs um salário para o dono: por isso o prompt pede o seu.","All three got the maths right. The number changes because each assumed a salary for the owner, which is why the prompt asks for yours."):X("As duas acertaram a conta. O número muda porque cada uma supôs um salário para o dono: por isso o prompt pede o seu.","Both got the maths right. The number changes because each assumed a salary for the owner, which is why the prompt asks for yours.");
   }catch(x){}
 }
+new ResizeObserver(raiosQ).observe($("q-ias"));if(document.fonts)document.fonts.ready.then(raiosQ);
 function suaIA(){const b=$("sua-ia");b.textContent="";if(!Q)return;
   const pinta=id=>{[...b.children].forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.id===id)));const x=Q.por[id],n=x.aprovados+x.ressalva;
     $("sua-ia-r").textContent=n?X(`No ${x.nome}, ${fmt(n)} dos ${fmt(Q.prompts)} prompts já estão com a luz acesa (último teste em ${dataBR(x.ultima)}). No app, você escolhe a sua IA uma vez e vê primeiro o que acende nela.`,`On ${x.nome}, ${fmt(n)} of the ${fmt(Q.prompts)} prompts already have their light on (last test on ${dataBR(x.ultima)}). In the app you pick your AI once and see what lights up on it first.`)
@@ -1458,8 +1493,6 @@ aoIdioma.push(()=>{suaIA();qz.token++;rodarQ();});
 
 /* ---------- 5d. o diferencial: a equipe em camadas, com números reais (site2-dados.js) ---------- */
 (function equipe(){const E=D.equipe||{},V=(N.curadoria||{}).varredura||{},Qp=(D.quasar||{}).por||{},box=$("equipe");if(!box||!E.aprovadas){$("camadas").hidden=true;return;}
-  const IC={far:'<path d="M14 26a12 12 0 1 1 8.5-3.5L30 30"/><path d="M14 8v12M8 14h12"/>',alq:'<path d="M12 3h8"/><path d="M13 3v8L5 25c-1 2 0 4 3 4h16c3 0 4-2 3-4l-8-14V3"/><path d="M8 20h16"/>',
-    qua:'<circle cx="16" cy="16" r="4"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3 3M22 22l3 3M7 25l3-3M22 10l3-3"/>',mer:'<path d="M16 3 9 17h14z"/><path d="M6 29h20M11 17l-2 12M21 17l2 12"/>',mat:'<path d="M5 9h22v18H5z"/><path d="M3 5h26v4H3zM12 15h8"/>'};
   const lit=k=>{const x=Qp[k];return x?x.aprovados+x.ressalva:0;};
   const M=()=>[
     {k:"far",n:V.skillsNoDiretorio,nome:X("Farejador","Scout"),papel:X("acha","finds"),num:X("skills varridas no maior diretório aberto","skills scanned in the largest open directory"),
@@ -1473,12 +1506,12 @@ aoIdioma.push(()=>{suaIA();qz.token++;rodarQ();});
     {k:"mat",n:E.reprovadas,nome:X("Matusalém","Methuselah"),papel:X("guarda o que saiu","keeps what left"),num:X("reprovadas, guardadas com o motivo","rejected, kept with the reason"),
       p:X("O que não passou e o que se aposentou ficam guardados, com o motivo. Reprovar também é curadoria, e você pode ver.","What failed and what retired is kept, with the reason. Rejecting is curation too, and you can see it.")}];
   let L=[],i=0,tm=0,ver=false,fixo=false;
-  function montar(){box.textContent="";L=M().filter(m=>m.n);L.forEach((m,k)=>{const li=mk("li","membro");li.tabIndex=0;const ic=mk("span","ic");ic.replaceChildren(marcacaoFixa(`<svg viewBox="0 0 32 32">${IC[m.k]}</svg>`));
-      const b=mk("b",null,m.nome);b.append(mk("small",null,m.papel));li.append(ic,b,mk("p",null,m.p));
+  function montar(){box.textContent="";L=M().filter(m=>m.n);L.forEach((m,k)=>{const li=mk("li","membro");li.tabIndex=0;
+      const b=mk("b",null,m.nome);b.append(mk("small",null,m.papel));li.append(b);
       if(m.av){const bt=mk("button","av-btn",X("▶ Ver o Alquimista trabalhando","▶ Watch the Alchemist at work"));bt.type="button";bt.onclick=e=>{e.stopPropagation();window.abrirAlquimistaVivo&&window.abrirAlquimistaVivo();};li.append(bt,mk("span","bastidor",X("Isto é o bastidor da curadoria. O uso, dentro da sua IA, é o MCP mostrado acima.","This is curation behind the scenes. Using it inside your AI is the MCP shown above.")));}
       const sel=()=>{fixo=true;clearTimeout(tm);foco(k);};li.onclick=sel;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel();}};box.append(li);});foco(Math.min(i,L.length-1),false);}
   function foco(k,anima=true){i=k;[...box.children].forEach((li,j)=>{li.classList.remove("foco");});void box.offsetWidth;box.children[k]&&box.children[k].classList.add("foco");const m=L[k];
-    const n=$("cam-num");if(anima&&!REDUZ)contar(n,m.n,700);else n.textContent=fmt(m.n);$("cam-quem").textContent=m.nome+" · "+m.papel;$("cam-rot").textContent=m.num;}
+    const n=$("cam-num");if(anima&&!REDUZ)contar(n,m.n,700);else n.textContent=fmt(m.n);$("cam-quem").textContent=m.nome+" · "+m.papel;$("cam-rot").textContent=m.num;$("cam-txt").textContent=m.p;}
   function passo(){clearTimeout(tm);if(!ver||fixo||REDUZ)return;tm=setTimeout(()=>{foco((i+1)%L.length);passo();},3200);}
   montar();aoIdioma.push(montar);
   naTela($("camadas"),v=>{ver=v;if(v)passo();else clearTimeout(tm);},"-10% 0px");
@@ -1867,7 +1900,7 @@ function chips(){const b=$("vg-dest");b.textContent="";[["todas",X("Todas as div
 function progresso(){const r=trilho.getBoundingClientRect(),tot=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));}
 function quebra(texto,max){const out=[];let l="";for(const p of texto.split(" ")){const t=l?l+" "+p:p;if(g.measureText(t).width>max&&l){out.push(l);l=p;}else l=t;}if(l)out.push(l);return out;}
 function medir(){const bar=document.querySelector(".bar");palco.style.setProperty("--vg-topo",(bar&&getComputedStyle(bar).position!=="static"?Math.round(bar.offsetHeight):0)+"px");   // a barra fixa do site não cobre o título
-  const d=Math.min(1.5,devicePixelRatio||1);VG.w=palco.clientWidth;VG.h=palco.clientHeight;cv.width=Math.round(VG.w*d);cv.height=Math.round(VG.h*d);g.setTransform(d,0,0,d,0,0);desenhar();}
+  const d=Math.min(+palco.dataset.nitidez||2,devicePixelRatio||1);VG.w=palco.clientWidth;VG.h=palco.clientHeight;cv.width=Math.round(VG.w*d);cv.height=Math.round(VG.h*d);g.setTransform(d,0,0,d,0,0);desenhar();}
 function desenhar(){
   const {w,h}=VG;if(!w||!g)return;g.clearRect(0,0,w,h);
   const cam=progresso()*(VG.fim-1),foco=Math.min(w,h)*.9,cx=w/2,cy=h*.56,raio=1.25,peq=w<700;
@@ -1894,7 +1927,9 @@ function desenhar(){
     const fs=Math.max(7,Math.min(26,lw*(peq?.09:.075)));
     if(fs>=8){g.fillStyle="rgba(255,244,222,.95)";g.font=`400 ${fs}px Manrope,system-ui,sans-serif`;g.textAlign="left";g.textBaseline="top";
       quebra(nomeDe(o.s),lw*.84).slice(0,3).forEach((l,n)=>g.fillText(l,x-lw*.42,y-lh*.32+n*fs*1.25));
-      g.fillStyle="rgba(244,205,128,.9)";g.font=`500 ${Math.max(7,fs*.58)}px Manrope,system-ui,sans-serif`;g.fillText(X("SKILL TESTADA · TOQUE PARA ABRIR","TESTED SKILL · TAP TO OPEN"),x-lw*.42,y+lh*.26);}
+      // 23/dez/2026: a linha de baixo vazava da borda nos cartões pequenos do celular. Agora encolhe até 7 px; se nem assim couber, usa a frase curta ou não aparece
+      g.fillStyle="rgba(244,205,128,.9)";const letra=n=>g.font=`500 ${n}px Manrope,system-ui,sans-serif`;let pe=Math.max(7,fs*.58);
+      for(const frase of [X("SKILL TESTADA · TOQUE PARA ABRIR","TESTED SKILL · TAP TO OPEN"),X("SKILL TESTADA","TESTED SKILL")]){letra(pe);const f=lw*.84/g.measureText(frase).width,n=Math.min(pe,pe*f);if(n<7)continue;letra(n);g.fillText(frase,x-lw*.42,y+lh*.26);break;}}
     g.globalAlpha=1;
     if(al>.5)VG.rects.push({x:x-lw/2,y:y-lh/2,w:lw,h:lh,s:o.s,dz});
   }
@@ -2095,7 +2130,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLASTRUM_VERSAO="20261222-235410";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLASTRUM_VERSAO="20261223-003146";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillastrum — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
