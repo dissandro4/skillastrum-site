@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillastrum · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229-165500">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261229-165500">
-<link rel="manifest" href="manifest.webmanifest?v=20261229-165500">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229-174815">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261229-174815">
+<link rel="manifest" href="manifest.webmanifest?v=20261229-174815">
 <meta name="apple-mobile-web-app-title" content="Skillastrum">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -42,6 +42,8 @@ img,svg,video,canvas{max-width:100%}
 #caranguejo.parado svg{animation:none}
 @keyframes passo{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 header,main,footer{position:relative;z-index:1}
+/* 29/dez/2026: tela grande (iMac 27) usa mais da largura */
+@media (min-width:1800px){:root{--max:1420px}}@media (min-width:2300px){:root{--max:1640px}}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.005em}
 h2{font-size:clamp(38px,5.6vw,68px);line-height:1.02}
@@ -1215,9 +1217,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261229-165500"></script>
-<script src="site2-dados.js?v=20261229-165500"></script>
-<script src="farol.js?v=20261229-165500"></script>
+<script src="novidades-dados.js?v=20261229-174815"></script>
+<script src="site2-dados.js?v=20261229-174815"></script>
+<script src="farol.js?v=20261229-174815"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1353,7 +1355,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261229-165500"+(window.SKILLASTRUM_VERSAO&&window.SKILLASTRUM_VERSAO!=="site2-previa"?"?v="+window.SKILLASTRUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLASTRUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261229-174815"+(window.SKILLASTRUM_VERSAO&&window.SKILLASTRUM_VERSAO!=="site2-previa"?"?v="+window.SKILLASTRUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLASTRUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1868,6 +1870,14 @@ const SEM_CEU=['#problema','#camadas','#pilares','#conectar','.leis','#nebulosa'
 let naVista=[],_nvT=-1e9;const estrelaNoTexto=(x,y,t)=>{if(t-_nvT>160||t<_nvT){_nvT=t;const s=scrollY;naVista=textos.filter(r=>r.b>s-90&&r.t<s+H+90);}for(const r of naVista)if(x>r.l&&x<r.r&&y>r.t&&y<r.b)return true;return false;};
 const sobreTexto=(x,y)=>{for(const r of textos)if(x>r.l&&x<r.r&&y>r.t&&y<r.b)return true;return false;};
 let ultimoMov=-9e9,W=0,H=0,docH=0,dpr=Math.min(2,devicePixelRatio||1),estrelas=[],consts=[],paradas=[],mx=-9999,my=-9999,crabPos=null;
+const lateralLivre=()=>{const w=document.querySelector("#nebulosa>.wrap"),l=w?w.getBoundingClientRect().left:0;return l>=150?l:0;};
+// some só onde atrapalha. No ninho, nunca. Com lateral livre, só se ele estiver mesmo em cima do conteúdo; em tela estreita, enquanto a seção ocupa a tela.
+function crabSome(x,y,emCasa){
+  if(emCasa)return false;if(crabEmTexto(x,y))return true;const lat=lateralLivre();
+  for(const sel of SEM_CEU){const pb=document.querySelector(sel);if(!pb||(lat&&sel==="#pv-palco"))continue;
+    if(lat){const k=(pb.querySelector(":scope>.wrap")||pb).getBoundingClientRect();if(x+36>k.left&&x-36<k.right&&y+36>k.top&&y-36<k.bottom)return true;}
+    else{const k=pb.getBoundingClientRect();if(k.top<H*.75&&k.bottom>H*.25)return true;}}
+  return false;}
 function montar(){
   W=innerWidth;H=innerHeight;docH=document.documentElement.scrollHeight;
   medirTexto();
@@ -1926,6 +1936,9 @@ function montar(){
   // 03/dez (dono): na seção "O problema" o quadrado de pontos já é um céu; sem linhas de constelação ali e sem o caranguejo parando dentro.
   for(const sel of SEM_CEU){const pb=document.querySelector(sel);if(pb){const k=pb.getBoundingClientRect(),z={l:-1e4,r:1e4,t:k.top+scrollY-H*.25,b:k.bottom+scrollY+H*.1};consts=consts.filter(c=>c.topo||!hit(bb(c),z));}}
   // paradas do caranguejo: uma estrela de cada constelação (de preferência fora do texto), na ordem de rolagem
+  // 29/dez/2026 (dono, iMac 27): com lateral livre dos dois lados, ele passeia pela lateral e fica sempre à vista, sem cruzar o texto
+  const lat=lateralLivre();
+  if(lat){paradas=[];for(let s=H*.7,i=0;s<docH-H*.6;s+=H*.7,i++)paradas.push({x:lat*(i%2?.34:.64),y:s+H*.42,s});return;}
   paradas=consts.filter(c=>!c.topo&&!c.fina).map(c=>{const p=c.pontos.find(q=>!sobreTexto(q.x,q.y))||c.pontos[0];return{x:p.x,y:p.y,s:Math.max(1,c.cy-H/2)};}).sort((a,b)=>a.s-b.s);
 }
 const suave=t=>{t=Math.min(1,Math.max(0,(t-.35)/.3));return t*t*(3-2*t);};
@@ -1972,15 +1985,18 @@ function desenhar(t){
       cx.fillStyle=`rgba(${cores.estrela},${(.45+.5*brilho)*f})`;cx.beginPath();cx.arc(p.x,p.y-sy,perto?2:1.4,0,6.283);cx.fill();
     }
   }
-  const alvo=alvoCaranguejo(sy);
+  const alvo=alvoCaranguejo(sy),nr=casa.getBoundingClientRect(),ninho={x:nr.left+nr.width/2,y:nr.top+nr.height/2+sy};
   if(!crabPos)crabPos={x:alvo.x,y:alvo.y};
-  const k=REDUZ?1:.12;crabPos.x+=(alvo.x-crabPos.x)*k;crabPos.y+=(alvo.y-crabPos.y)*k;
+  // anda por tempo, não por quadro: tela grande desenha menos quadros por segundo e ele demorava a voltar ao ninho
+  const ag=performance.now(),k=REDUZ?1:1-Math.pow(.88,Math.min(12,(ag-(desenhar.ult||ag-16))/16.7));desenhar.ult=ag;
+  if(!REDUZ)crabPos.y=Math.max(sy-80,Math.min(sy+H+80,crabPos.y));   // pulo longo na página: já entra pela borda, sem voar a página inteira
+  crabPos.x+=(alvo.x-crabPos.x)*k;crabPos.y+=(alvo.y-crabPos.y)*k;
   const movendo=Math.abs(alvo.x-crabPos.x)+Math.abs(alvo.y-crabPos.y)>1.2;
   crab.classList.toggle("parado",!movendo);
   const escala=alvo.emCasa&&!movendo?1:.78;
   crab.style.transform=`translate(${crabPos.x-36}px,${crabPos.y-sy-36}px) scale(${escala})`;
   // 03/dez (dono): o caranguejo não passa por cima da busca; 06/dez: nem por cima das demonstrações (#palco) "O que você quer fazer hoje?": some enquanto ela ocupa a tela.
-  {let esc=crabEmTexto(crabPos.x,crabPos.y-sy);for(const sel of SEM_CEU){const pb=document.querySelector(sel);if(pb){const k=pb.getBoundingClientRect();if(k.top<H*.75&&k.bottom>H*.25)esc=true;}}crab.style.opacity=esc?"0":"";}
+  crab.style.opacity=crabSome(crabPos.x,crabPos.y-sy,Math.hypot(crabPos.x-ninho.x,crabPos.y-ninho.y)<150)?"0":"";
   if(!REDUZ)requestAnimationFrame(desenhar);
 }
 addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;ultimoMov=performance.now();if(REDUZ)desenhar(0);},{passive:true});
@@ -2280,7 +2296,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLASTRUM_VERSAO="20261229-165500";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLASTRUM_VERSAO="20261229-174815";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillastrum — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
@@ -2504,4 +2520,4 @@ abas.forEach((a,i)=>{a.addEventListener('click',()=>abrir(i));a.addEventListener
 pans.forEach((p,k)=>p.hidden=k!==0);
 box.addEventListener('click',async e=>{const b=e.target.closest('.cx-copiar');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copiar);const t=b.textContent;b.textContent=document.documentElement.lang==='en'?'Copied!':'Copiado!';setTimeout(()=>b.textContent=t,1600);}catch(_){}});})();
 </script>
-<script src="prova.js?v=20261229-165500"></script>
+<script src="prova.js?v=20261229-174815"></script>
