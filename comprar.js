@@ -22,17 +22,21 @@
   if (!aberta) return;
 
   const aviso = (t) => { $('aviso').textContent = t; }, b64 = (b) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  let ligada = null, pago = false, atual = '';
+  let vezes = 0, ligada = null, pago = false, atual = '';
   const paddle = () => (ligada = ligada || new Promise((bom, ruim) => {
-    const s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onerror = () => { ligada = null; s.remove(); ruim(Error('Paddle não carregou')); };
-    s.onload = () => { try {
+    // qualquer falha (bloqueio, arquivo vazio ou demora) limpa tudo, para o próximo toque começar do zero
+    const s = document.createElement('script'); let acabou = false; const falhou = (e) => { if (acabou) return; acabou = true; clearTimeout(prazo); ligada = null; s.remove(); ruim(e); };
+    const prazo = setTimeout(() => falhou(Error('Paddle não respondeu')), 15000);
+    s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js' + (vezes ? '?nova=' + Date.now() : ''); vezes++;   // depois de falhar, não reaproveita o arquivo ruim guardado pelo navegador
+    s.onerror = () => falhou(Error('Paddle não carregou'));
+    s.onload = () => { if (acabou) return; try {
       if (V.ambiente === 'sandbox') window.Paddle.Environment.set('sandbox');
       window.Paddle.Initialize({ token: V.token, eventCallback: (e) => {
         if (e.name === 'checkout.completed') { pago = true; try { localStorage.setItem('skillastrum-compra', atual); } catch (x) { /* a chave chega também por e-mail */ } location.href = 'obrigado.html'; }
         if (e.name === 'checkout.closed' && !pago) { $('comprar').disabled = false; aviso(L('Nada foi cobrado. Quando quiser, é só tocar de novo.', 'Nothing was charged. Tap again whenever you like.')); }
         if (e.name === 'checkout.error') { $('comprar').disabled = false; aviso(L('O pagamento não abriu direito. Tente de novo.', 'The payment did not open properly. Please try again.')); }
-      } }); bom(window.Paddle);
-    } catch (e) { ruim(e); } };
+      } }); acabou = true; clearTimeout(prazo); bom(window.Paddle);
+    } catch (e) { falhou(e); } };
     document.head.append(s);
   }));
   $('comprar').onclick = async () => {
