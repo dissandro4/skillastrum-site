@@ -74,12 +74,40 @@ function parada(){return E.t>=FIM+2;}
 function quadro(ms){E.raf=0;const dt=Math.min(.05,E.ult?(ms-E.ult)/1000:0);E.ult=ms;E.t+=dt;if(!E.arr){E.puxa*=Math.pow(.2,dt);}E.yaw=(E.w<700?-.86:-.5)+Math.sin(E.t*.28)*(E.w<700?.1:.16);desenhar();if(roda())E.raf=requestAnimationFrame(quadro);else E.ult=0;}
 function roda(){return E.vis&&!E.pausa&&!REDUZ&&!document.hidden&&!parada();}
 function decide(){if(roda()&&!E.raf){E.ult=0;E.raf=requestAnimationFrame(quadro);}else if(!roda()&&E.raf){cancelAnimationFrame(E.raf);E.raf=0;E.ult=0;}}
+// Dois filamentos em escala: mesmo passo por token, mesma velocidade. O curto acende a estrela enquanto o outro ainda queima. Roda uma vez (menos de 5 s) e para.
+const fio=(function(){
+  const v=id("pf-cv"),c=v.getContext("2d"),cena=id("pf-cena"),T=P.tokens,R=T.com/T.sem,DUR=3.6,F={t:REDUZ?9:0,ult:0,raf:0,vis:false,w:0,h:0};
+  function mede(){const d=Math.min(2,devicePixelRatio||1);F.w=cena.clientWidth;F.h=cena.clientHeight;v.width=F.w*d;v.height=F.h*d;c.setTransform(d,0,0,d,0,0);id("pf-c").style.width=R*100+"%";desenha();}
+  function rolo(y,parte,q,cor,forca){   // hélice vista de lado; `parte` do comprimento total, `q` quanto já acendeu
+    const m=F.w<700,voltas=m?17:34,r=m?25:38,passo=(F.w-r)/voltas,n=voltas*parte,K=26,pt=a=>[r*.5+a*passo+Math.sin(a*6.2832)*r*.62,y-Math.cos(a*6.2832)*r];
+    const traco=(de,ate,frente,larg,alfa)=>{c.beginPath();let solto=true;for(let i=Math.floor(de*K);i<=Math.ceil(ate*K);i++){const a=Math.min(ate,Math.max(de,i/K)),f=Math.sin(a*6.2832)>=0;if(f!==frente){solto=true;continue;}const[x,z]=pt(a);solto?c.moveTo(x,z):c.lineTo(x,z);solto=false;}c.lineWidth=larg;c.strokeStyle=`rgba(${cor},${alfa})`;c.stroke();};
+    c.lineCap=c.lineJoin="round";const l=n*q;
+    traco(l,n,false,1,.13);traco(l,n,true,1.2,.24);
+    if(l>0){traco(0,l,false,m?1.3:1.7,.6*forca);traco(0,l,true,m?9:13,.07*forca);traco(0,l,true,m?4.5:6,.14*forca);traco(0,l,true,m?1.9:2.6,forca);}
+    return pt(l);
+  }
+  function brilho(x,y,r,cor,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${cor},${a})`);g.addColorStop(1,`rgba(${cor},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
+  function desenha(){
+    if(!F.w)return;c.clearRect(0,0,F.w,F.h);const m=F.w<700,u=Math.min(1,F.t/DUR),qc=Math.min(1,u/R),fim=Math.max(0,Math.min(1,(F.t-DUR*R)/.7)),frio=Math.max(0,Math.min(1,(F.t-DUR)/.8)),yc=F.h*(m?.5:.29),ys=F.h*(m?.83:.76);
+    const s=rolo(ys,1,u,[229,154,135],1-.42*frio);if(u>0&&u<1)brilho(s[0],s[1],46,[255,214,196],.75);
+    const o=rolo(yc,R,qc,[244,205,128],1);if(qc>0&&qc<1)brilho(o[0],o[1],50,[255,236,190],.85);
+    if(fim>0){const e=1-Math.pow(1-fim,3),x=o[0],y=o[1],g=(m?24:40)*(e+Math.sin(fim*3.1416)*.55);brilho(x,y,Math.min(g*2.6,y),[255,226,160],.5*e);c.fillStyle="#fff8e6";c.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,z=k%2?g*.13:g;c[k?"lineTo":"moveTo"](x+Math.sin(a)*z,y-Math.cos(a)*z);}c.fill();}
+    const z=id("pf-num");z.style.opacity=.12+.88*fim;z.style.textShadow=`0 0 ${Math.round(46*fim)}px rgba(244,205,128,${.45*fim})`;numeros();
+  }
+  function numeros(){const u=Math.min(1,F.t/DUR),f=n=>Math.round(n).toLocaleString(EN()?"en-GB":"pt-BR");id("pf-nc").textContent=f(Math.min(T.com,T.sem*u));id("pf-ns").textContent=f(T.sem*u);}
+  function passo(ms){F.raf=0;F.t+=Math.min(.05,F.ult?(ms-F.ult)/1000:0);F.ult=ms;desenha();vai();}
+  function vai(){if(F.vis&&!document.hidden&&!REDUZ&&F.t<DUR+.9){if(!F.raf)F.raf=requestAnimationFrame(passo);}else{if(F.raf)cancelAnimationFrame(F.raf);F.raf=0;F.ult=0;}}
+  naTela(cena,x=>{F.vis=x;vai();},"-15% 0px");document.addEventListener("visibilitychange",vai);new ResizeObserver(mede).observe(cena);
+  return{numeros,F,desenha,DUR};
+})();
 const bp=id("pv-pausa"),br=id("pv-rever");
 function rotulos(){bp.textContent=E.pausa?X("▶ Continuar","▶ Play"):X("❚❚ Pausar","❚❚ Pause");br.textContent=X("↻ Ver a prova de novo","↻ Replay the test");antes="";
   const por=Math.round((1-P.tokens.com/P.tokens.sem)*100),mil=n=>n.toLocaleString(EN()?"en-GB":"pt-BR"),d=P.data.split("-").reverse().join("/");
   const s=k=>P.casos.reduce((a,c)=>a+c[k],0),p=k=>P.casos.filter(c=>c[k]===1).length;
   const cai=o=>Math.round((1-o.com/o.sem)*100),T=P.tokens,en=P.menosEnergia;
-  id("pv-dado").textContent=X(`${por}% menos tokens até o resultado ficar bom. Menos tentativas, menos processamento${en?" e, por isso, menos energia":""}.`,`${por}% fewer tokens to reach a good result. Fewer attempts, less computing${en?" and so less energy":""}.`);
+  id("pf-t").textContent=X("Menos tokens.","Fewer tokens.");id("pf-e").textContent=en?X("Menos energia.","Less energy."):X("Mais acerto.","Better answers.");
+  id("pf-num").textContent=`−${por}%`;id("pf-base").textContent=X(`${P.skills.length} skills · ${N} pedidos · tokens até ficar bom`,`${P.skills.length} skills · ${N} requests · tokens until it was good`)+(en?X(" · energia estimada pelos tokens"," · energy estimated from tokens"):"");
+  id("pf-cv").setAttribute("aria-label",X(`Dois filamentos em escala. Sem skill: ${mil(T.sem)} tokens. Com a skill: ${mil(T.com)} tokens, ${por}% menos.`,`Two filaments drawn to scale. Without a skill: ${mil(T.sem)} tokens. With the skill: ${mil(T.com)} tokens, ${por}% fewer.`));fio.numeros();
   id("pv-conta").textContent=X(`Tokens são o que a IA lê e escreve, e é o que gasta o seu limite de uso: ${mil(T.com)} contra ${mil(T.sem)}. Com a skill, a IA leu ${cai(T.lidos)}% menos e escreveu ${cai(T.escritos)}% menos.${en?" A energia é uma conclusão dessa conta, na mesma IA, não medida com aparelho.":""}`,`Tokens are what the AI reads and writes, and they use up your limit: ${mil(T.com)} against ${mil(T.sem)}. With the skill, the AI read ${cai(T.lidos)}% less and wrote ${cai(T.escritos)}% less.${en?" Energy is inferred from this, on the same AI; it was not measured with a meter.":""}`);
   id("pv-como").textContent=X(`${N} casos por lado: ${P.skills.length} skills na versão nova, ${P.ias.join(" e ")}, medidos em ${d}. O juiz foi o ${P.juiz.join(" e o ")}, numa conversa separada, sem saber qual lado usou a skill. O resultado vale para estas skills e estes pedidos: ${P.skills.map(x=>x.pt).join(", ")}. Em outros, pode ser diferente.`,`${N} cases per side: ${P.skills.length} skills in their new version, ${P.ias.join(" and ")}, measured on ${d}. The judge was ${P.juiz.join(" and ")}, in a separate chat, without knowing which side used the skill. The result holds for these skills and requests: ${P.skills.map(x=>x.en).join(", ")}. Others may differ.`);
   cv.setAttribute("aria-label",X(`Bancada em 3D. Sem skill: ${p("sem")} de ${N} certos na primeira, ${s("sem")} tentativas. Com a skill: ${p("com")} de ${N} certos na primeira, ${s("com")} tentativas.`,`3D test bench. Without a skill: ${p("sem")} of ${N} right first time, ${s("sem")} attempts. With the skill: ${p("com")} of ${N} right first time, ${s("com")} attempts.`));
@@ -93,5 +121,5 @@ if(REDUZ){E.t=FIM+2;bp.hidden=br.hidden=true;}
 naTela(palco,v=>{E.vis=v;decide();},"-15% 0px");document.addEventListener("visibilitychange",decide);
 new ResizeObserver(medir).observe(palco);aoIdioma.push(rotulos);rotulos();medir();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(desenhar);
-window.__prova={E,FIM,conta,desenhar};
+window.__prova={E,FIM,conta,desenhar,fio};
 })();
