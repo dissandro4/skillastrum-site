@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillastrum · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261229-204105">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261229-204105">
-<link rel="manifest" href="manifest.webmanifest?v=20261229-204105">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230-012004">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261230-012004">
+<link rel="manifest" href="manifest.webmanifest?v=20261230-012004">
 <meta name="apple-mobile-web-app-title" content="Skillastrum">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -761,7 +761,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 .pv-ctl button:focus-visible{outline:2px solid #dbc293;outline-offset:2px}
 .pv-pe{display:grid;gap:18px;padding-block:clamp(36px,5vw,64px)}
 .pv-pe #pv-dado{font:400 clamp(24px,2.7vw,36px)/1.2 var(--display);max-width:30ch;text-wrap:balance}
-.pv-pe #pv-como{color:var(--muted);font-size:15px;max-width:74ch}
+.pv-notas{display:grid;gap:14px;max-width:74ch}.pv-notas p{color:var(--muted);font-size:15px}.pv-notas #pv-conta{color:var(--fg);font-size:16px}
 @media(min-width:900px){.pv-pe{grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}}
 @media(max-width:700px){.pv-palco{height:max(740px,min(100svh,880px))}.pv-topo h2{font-size:36px}.pv-base{padding-bottom:max(84px,calc(env(safe-area-inset-bottom,0px) + 76px))}.pv-lado small{font-size:12.5px}.pv-placar{gap:12px}}
 /* 17/dez/2026 (dono: "pode usar esse túnel, chamar de viagem interestelar de skills"): a rolagem leva a câmera por um túnel de skills reais.
@@ -932,7 +932,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
       <div class="pv-ctl"><button type="button" id="pv-pausa"></button><button type="button" id="pv-rever"></button></div>
     </div></div>
   </div>
-  <div class="wrap"><div class="pv-pe"><p id="pv-dado"></p><p id="pv-como"></p></div></div>
+  <div class="wrap"><div class="pv-pe"><p id="pv-dado"></p><div class="pv-notas"><p id="pv-conta"></p><p id="pv-como"></p></div></div></div>
 </section>
 
 <!-- 4. Dentro da sua IA: Servidor MCP -->
@@ -1217,9 +1217,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261229-204105"></script>
-<script src="site2-dados.js?v=20261229-204105"></script>
-<script src="farol.js?v=20261229-204105"></script>
+<script src="novidades-dados.js?v=20261230-012004"></script>
+<script src="site2-dados.js?v=20261230-012004"></script>
+<script src="farol.js?v=20261230-012004"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1355,7 +1355,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261229-204105"+(window.SKILLASTRUM_VERSAO&&window.SKILLASTRUM_VERSAO!=="site2-previa"?"?v="+window.SKILLASTRUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLASTRUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261230-012004"+(window.SKILLASTRUM_VERSAO&&window.SKILLASTRUM_VERSAO!=="site2-previa"?"?v="+window.SKILLASTRUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLASTRUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -2296,7 +2296,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLASTRUM_VERSAO="20261229-204105";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLASTRUM_VERSAO="20261230-012004";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillastrum — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
@@ -2520,4 +2520,4 @@ abas.forEach((a,i)=>{a.addEventListener('click',()=>abrir(i));a.addEventListener
 pans.forEach((p,k)=>p.hidden=k!==0);
 box.addEventListener('click',async e=>{const b=e.target.closest('.cx-copiar');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copiar);const t=b.textContent;b.textContent=document.documentElement.lang==='en'?'Copied!':'Copiado!';setTimeout(()=>b.textContent=t,1600);}catch(_){}});})();
 </script>
-<script src="prova.js?v=20261229-204105"></script>
+<script src="prova.js?v=20261230-012004"></script>
